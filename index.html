@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReviewLoop — AI Mistake Notebook</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div><h1>🔁 ReviewLoop</h1><p>AI mistake notebook: turn wrong answers into a personal review plan.</p></div>
+<button id="demoBtn">Load demo data</button></header>
+<main>
+<section class="card"><h2>1. Add a mistake</h2>
+<label>Subject <select id="subject"><option>Math</option><option>English</option><option>Biology</option><option>History</option><option>Physics</option><option>Other</option></select></label>
+<label>Question <textarea id="question" placeholder="e.g. Solve 2(x+3)=14"></textarea></label>
+<label>Your wrong answer <input id="wrong" placeholder="e.g. x=10"></label>
+<label>Correct answer <input id="correct" placeholder="e.g. x=4"></label>
+<label>Why did you miss it? <textarea id="note" placeholder="e.g. I forgot to divide both sides after expanding brackets"></textarea></label>
+<button id="addBtn" class="primary">Analyze &amp; save</button>
+<p id="analysis" class="analysis"></p></section>
+
+<section class="card"><h2>2. Your weak points (AI diagnosis)</h2><div id="stats"></div><div id="diagnosis"></div></section>
+
+<section class="card wide"><h2>3. Review queue — spaced repetition (SM-2)</h2>
+<p class="muted">Due items first. Reveal the answer, then grade yourself honestly: Again / Hard / Good / Easy. The scheduler computes your next review date.</p>
+<div id="queue"></div></section>
+
+<section class="card wide"><h2>4. All mistakes</h2><div id="list"></div>
+<button id="exportBtn">Export JSON</button> <button id="clearBtn">Clear all</button></section>
+</main>
+<footer>Built for ForgeHacks December 2026 · AI + Education · Runs 100% offline in your browser — no account, no API key, your data never leaves this device.</footer>
+<script src="app.js"></script></body></html>
